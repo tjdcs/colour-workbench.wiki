@@ -24,6 +24,7 @@ Install Homebrew:
 .. code:: shell
     
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
 Install python versions. 
 
 .. code:: shell
@@ -47,24 +48,30 @@ Install graphviz and OpenImageIO
 First:
 
 .. code:: shell
+
     brew install graphviz OpenImageIO
+
 Then add the following to your shell config, usually ~/.zshrc
 
 .. code:: shell
+
     export LIBRARY_PATH=$LIBRARY_PATH:$(brew --prefix graphviz)/lib/
     export CPATH=$CPATH:$(brew --prefix graphviz)/include/
     export PYTHONPATH=$PYTHONPATH:$(brew --prefix OpenImageIO)/lib/python3.11/site-packages/OpenImageIO/
+
 Clone colour-science
 ====================
 
 First `fork the colour repository <https://github.com/colour-science/colour/fork>`__
 
 Be sure to set or replace the environment variables in these commands. 
+
 .. code:: shell
     
     cd $DEVELOPMENT_DIR
     git clone git@github.com:$GITHUB_USER/colour.git
     cd colour
+
 Working in VSCode / Terminal
 ============================
 
@@ -72,13 +79,16 @@ It's optional,  but helpful to put the poetry environment in the local
 directory.
 
 .. code:: shell
+
     poetry config virtualenvs.in-project true
+
 Install the poetry environment
 
-
 .. code:: shell
+
     poetry env use 3.11
     poetry install --all-extras
+
 Finally
 =======
 
@@ -87,6 +97,7 @@ Open up VS Code and get to work!
 .. code:: shell
     
     code .
+
 P.S. if you don't have the code command installed into your shell environment,
 open up VS Code manually and then press cmd-shift-p to bring up the command
 pallet. Then type "install code command" and press enter. Cheers!
@@ -98,14 +109,17 @@ colour-science uses the invoke framework to build several useful preflight
 commands:
 
 .. code:: shell
+
     cd $DEVELOPMENT_DIR/colour-science
     poetry shell
     invoke formatting  && invoke quality && invoke precommit && invoke tests
+
 or if you just want to run the tests, including doc-tests
 
 .. code:: shell
     
     invoke tests
+
 More Information
 ================
 
@@ -123,6 +137,7 @@ environments and it should be installed from source. Thankfully, the builder is
 very reliable. 
 
 .. code:: shell
+
     brew install cmake ilmBase openexr libtiff aces_container 
     cd $TMPDIR
     mkdir CTL_build
