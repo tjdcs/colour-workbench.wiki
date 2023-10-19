@@ -27,15 +27,20 @@ Install Homebrew:
 Install python versions. 
 
 .. code:: shell
+
     brew install python@3.9 python@3.10 python@3.11
+
 (Re)Install poetry
+
 
 Poetry has a nasty habit of having breaking changes to the installer between
 minor versions, so we force uninstall and re-install.
 
 .. code:: shell
+
     curl -sSL https://install.python-poetry.org | python3 - --uninstall
     curl -sSL https://install.python-poetry.org | python3 -
+
 Install graphviz and OpenImageIO
 ================================
 
